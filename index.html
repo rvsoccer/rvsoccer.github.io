@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RVSoccer</title>
+    <title>Gestión de Torneo de Fútbol - Sistema Arbitral Avanzado</title>
     
     <!-- ENLACE A LA HOJA DE ESTILOS EXTERNA -->
     <link rel="stylesheet" href="style.css">
@@ -166,7 +166,7 @@
                 <div class="dashboard-card card-accent-green">
                     <h2>🏟️ Sedes y Campos Oficiales</h2>
                     <div class="hide-in-viewer">
-                        <div style="display: flex; gap: 8px; align-items: flex-end;">
+                        <div style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap;">
                             <div class="form-group" style="flex: 1; margin: 0;">
                                 <label>Nombre de la Cancha:</label>
                                 <input type="text" id="campoName" placeholder="Ej. Campo 1 - Estadio Principal...">
@@ -193,12 +193,12 @@
 
                 <div class="dashboard-card card-accent-green">
                     <h2>🔍 Filtrar Jornadas y Equipos</h2>
-                    <div style="display: flex; gap: 8px; align-items: flex-end;">
-                        <div style="flex: 1;">
+                    <div style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 140px;">
                             <label>Filtrar por Club:</label>
                             <select id="filterMatchTeam" onchange="renderActiveTab()"><option value="">Todos los equipos</option></select>
                         </div>
-                        <div style="flex: 1;">
+                        <div style="flex: 1; min-width: 140px;">
                             <label>Filtrar por Jornada:</label>
                             <select id="filterMatchJornada" onchange="renderActiveTab()"><option value="">Todas las jornadas</option></select>
                         </div>
@@ -229,12 +229,12 @@
                 <div class="grid-2-col" style="margin-top: 12px;">
                     <div style="background: #2e090d; padding: 12px; border-radius: 6px; border: 1px solid #7a1c26;">
                         <label style="font-size: 12px; color: #ffe082; margin-bottom: 8px;">▸ Registro Individual:</label>
-                        <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                        <div style="display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap;">
                             <div style="width: 90px;"><label>Nº Tarjetón:</label><input type="text" id="playerTarjeton" placeholder="Ej. 10"></div>
-                            <div style="flex: 1;"><label>Nombre Completo:</label><input type="text" id="playerName" placeholder="Nombre y apellidos..."></div>
+                            <div style="flex: 1; min-width: 150px;"><label>Nombre Completo:</label><input type="text" id="playerName" placeholder="Nombre y apellidos..."></div>
                         </div>
-                        <div style="display: flex; gap: 6px; align-items: flex-end;">
-                            <div style="flex: 1;">
+                        <div style="display: flex; gap: 6px; align-items: flex-end; flex-wrap: wrap;">
+                            <div style="flex: 1; min-width: 150px;">
                                 <label>ID CURP (Validación automática):</label>
                                 <input type="text" id="playerCurp" placeholder="18 caracteres..." onkeyup="verificarCurpUI(this)">
                             </div>
@@ -246,8 +246,7 @@
                         <label style="font-size: 12px; color: #ffe082;">▸ Carga Masiva por Lista:</label>
                         <p style="margin: 2px 0 6px 0; font-size: 11px; color: #f2f9f4;">Formato por línea: <strong style="color:#ffffff;">Tarjetón Nombre Completo CURP</strong></p>
                         <div style="display: flex; gap: 8px; align-items: stretch;">
-                            <textarea id="bulkPlayersInput" rows="3" placeholder="10 Lionel Messi ABCD123456...
-7 Cristiano Ronaldo EFGH123456..." style="flex: 1; font-size: 11px;"></textarea>
+                            <textarea id="bulkPlayersInput" rows="3" placeholder="10 Lionel Messi ABCD123456...&#10;7 Cristiano Ronaldo EFGH123456..." style="flex: 1; font-size: 11px;"></textarea>
                             <button onclick="addBulkPlayers()" style="padding: 0 14px;">Importar<br>Lista ➔</button>
                         </div>
                     </div>
@@ -269,9 +268,9 @@
 
             <div class="dashboard-card card-accent-green">
                 <h2>🔍 Buscador General de Jugadores</h2>
-                <div style="display: flex; gap: 8px; align-items: center;">
-                    <input type="text" id="searchPlayerInput" onkeyup="debouncedSearchPlayers()" onfocus="debouncedSearchPlayers()" placeholder="Buscar por Nombre, Nº Tarjetón o CURP en toda la liga..." style="flex: 2;">
-                    <select id="filterTeamSelect" onchange="searchPlayers()" style="flex: 1;"><option value="">Todos los equipos</option></select>
+                <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                    <input type="text" id="searchPlayerInput" onkeyup="debouncedSearchPlayers()" onfocus="debouncedSearchPlayers()" placeholder="Buscar por Nombre, Nº Tarjetón o CURP en toda la liga..." style="flex: 2; min-width: 180px;">
+                    <select id="filterTeamSelect" onchange="searchPlayers()" style="flex: 1; min-width: 140px;"><option value="">Todos los equipos</option></select>
                 </div>
                 
                 <button class="toggle-visibility-btn" onclick="toggleVisibility('searchResultsContainer')">👁️ Mostrar / Ocultar Resultados de Búsqueda</button>
@@ -286,11 +285,11 @@
             <div class="grid-stats-layout">
                 <div class="dashboard-card card-accent-green">
                     <h2>📊 Tabla General de Posiciones</h2>
-                    <div id="standingsContainer" style="overflow-x: auto;"></div>
+                    <div id="standingsContainer" class="mobile-scroll-x"></div>
                 </div>
                 <div class="dashboard-card card-accent-green">
                     <h2>⚽ Tabla de Goleo Individual</h2>
-                    <div id="topScorersContainer" style="overflow-x: auto;"></div>
+                    <div id="topScorersContainer" class="mobile-scroll-x"></div>
                 </div>
             </div>
         </div>
@@ -300,17 +299,17 @@
             <div class="grid-2-col hide-in-viewer">
                 <div class="dashboard-card card-accent-green">
                     <h2>👔 Registrar Delegado</h2>
-                    <div style="display: flex; gap: 8px; align-items: flex-end;">
-                        <div style="flex: 1;"><label>Equipo:</label><select id="selectTeamDelegado"><option value="">Equipo</option></select></div>
-                        <div style="flex: 1.5;"><label>Nombre:</label><input type="text" id="delegadoName" placeholder="Nombre del representante..."></div>
+                    <div style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 120px;"><label>Equipo:</label><select id="selectTeamDelegado"><option value="">Equipo</option></select></div>
+                        <div style="flex: 1.5; min-width: 150px;"><label>Nombre:</label><input type="text" id="delegadoName" placeholder="Nombre del representante..."></div>
                         <button onclick="addDelegado()" style="height: 30px;">+ Agregar ➔</button>
                     </div>
                 </div>
 
                 <div class="dashboard-card card-accent-green">
                     <h2>📅 Programar Junta</h2>
-                    <div style="display: flex; gap: 8px; align-items: flex-end;">
-                        <div style="flex: 1;"><label>Fecha de Sesión:</label><input type="date" id="fechaJunta"></div>
+                    <div style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 140px;"><label>Fecha de Sesión:</label><input type="date" id="fechaJunta"></div>
                         <button onclick="addJunta()" style="height: 30px;">+ Añadir Fecha ➔</button>
                     </div>
                 </div>
@@ -318,15 +317,15 @@
 
             <div class="dashboard-card card-accent-green">
                 <h2>📋 Control de Asistencia de Delegados</h2>
-                <div id="tablaDelegadosContainer" style="overflow-x: auto;"></div>
+                <div id="tablaDelegadosContainer" class="mobile-scroll-x"></div>
             </div>
 
             <div class="dashboard-card card-accent-green">
                 <h2>📜 Libro Oficial de Actas y Resoluciones</h2>
                 <div class="hide-in-viewer" style="background: #2e090d; padding: 12px; border-radius: 6px; border: 1px solid #7a1c26; margin-bottom: 14px;">
-                    <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                        <div style="flex: 1;"><label>Categoría:</label><select id="actaTipo"><option value="reglas">📘 Reglamento</option><option value="acuerdos">📗 Acuerdo de Liga</option><option value="castigos">📕 Resolución / Castigo</option></select></div>
-                        <div style="flex: 1;"><label>Fecha:</label><input type="date" id="actaFecha"></div>
+                    <div style="display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 140px;"><label>Categoría:</label><select id="actaTipo"><option value="reglas">📘 Reglamento</option><option value="acuerdos">📗 Acuerdo de Liga</option><option value="castigos">📕 Resolución / Castigo</option></select></div>
+                        <div style="flex: 1; min-width: 140px;"><label>Fecha:</label><input type="date" id="actaFecha"></div>
                     </div>
                     <textarea id="actaTexto" rows="2" placeholder="Redacta el acuerdo, regla o sanción oficial..." style="margin-bottom: 8px;"></textarea>
                     <button onclick="registrarActa()" style="width: 100%; height: 32px;">⚖️ Firmar y Registrar en el Libro ➔</button>
@@ -354,11 +353,11 @@
             <div class="grid-2-col">
                 <div class="dashboard-card card-accent-green">
                     <h2>🟨 Jugadores Amonestados</h2>
-                    <div id="tablaAmonestadosContainer" style="overflow-x: auto;"></div>
+                    <div id="tablaAmonestadosContainer" class="mobile-scroll-x"></div>
                 </div>
                 <div class="dashboard-card card-accent-red">
                     <h2>🟥 Jugadores Suspendidos</h2>
-                    <div id="tablaSuspendidosContainer" style="overflow-x: auto;"></div>
+                    <div id="tablaSuspendidosContainer" class="mobile-scroll-x"></div>
                 </div>
             </div>
         </div>
@@ -377,7 +376,7 @@
             <!-- PANEL MAESTRO DE USUARIOS -->
             <div class="dashboard-card card-accent-red">
                 <h2>👑 Panel Maestro de Usuarios y Permisos</h2>
-                <div style="overflow-x: auto;">
+                <div class="mobile-scroll-x">
                     <table class="admin-table">
                         <thead><tr><th>Usuario / Correo</th><th>Estado / Nivel</th><th>Asignar Rol</th></tr></thead>
                         <tbody id="adminUsersTableBody"><tr><td colspan="3">Cargando directorio...</td></tr></tbody>
@@ -385,7 +384,7 @@
                 </div>
             </div>
 
-            <!-- NUEVA SECCIÓN DEBAJO DEL PANEL MAESTRO: SOLICITUDES POR APROBAR -->
+            <!-- SECCIÓN DEBAJO DEL PANEL MAESTRO: SOLICITUDES POR APROBAR -->
             <div class="dashboard-card card-accent-green">
                 <h2>📩 Solicitudes Nuevas por Aprobar <span id="pendingCountBadge" class="pending-badge-counter">0</span></h2>
                 <p style="font-size: 12px; color: #ffe082; font-weight: 600; margin-top: 0; margin-bottom: 12px;">Cuando un usuario nuevo crea su cuenta, su solicitud llega aquí para que puedas aceptarla y asignarle su nivel de acceso.</p>
@@ -827,7 +826,7 @@ const firebaseConfig = {
         const el = document.getElementById('teamsList'); 
         let htmlStr = ''; 
         teams.forEach(t => { 
-            htmlStr += `<div class="entity-item-card"> <div style="display:flex; align-items:center; color:#ffffff;">${getLogoHtml(t, 'team-logo-medium')} <strong>${t}</strong></div> <div><button onclick="renameTeam('${t}')" class="hide-in-viewer btn-secondary" style="padding:3px 7px; font-size:9px;">✏️ Nom</button><button onclick="triggerLogoEdit('${t}')" class="hide-in-viewer" style="padding:3px 7px; font-size:9px;">📸 Logo</button><button onclick="deleteTeam('${t}')" class="delete-btn hide-in-viewer" style="padding:3px 7px; font-size:9px;">✖</button></div></div>`; 
+            htmlStr += `<div class="entity-item-card"> <div style="display:flex; align-items:center; color:#ffffff;">${getLogoHtml(t, 'team-logo-medium')} <strong>${t}</strong></div> <div style="display:flex; gap:4px;"><button onclick="renameTeam('${t}')" class="hide-in-viewer btn-secondary" style="padding:3px 7px; font-size:9px;">✏️ Nom</button><button onclick="triggerLogoEdit('${t}')" class="hide-in-viewer" style="padding:3px 7px; font-size:9px;">📸 Logo</button><button onclick="deleteTeam('${t}')" class="delete-btn hide-in-viewer" style="padding:3px 7px; font-size:9px;">✖</button></div></div>`; 
         }); 
         el.innerHTML = htmlStr || '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; text-align:center; font-weight:700;">Sin equipos registrados.</p>';
     }
@@ -1198,22 +1197,22 @@ const firebaseConfig = {
         <div class="player-compact-row">
             <div class="player-row-header">
                 
-                <div class="player-identity">
-                    <span style="width: 44px; font-size:10px; color:#ffffff; font-weight:800; text-align:center; background:#2e8b47; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); padding:3px 6px 3px 2px; flex-shrink: 0;">#${p.id}</span>
-                    <strong style="flex: 1; font-size:12px; color:#ffffff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 110px;">${p.nombre}</strong>
+                <div class="player-identity" style="display:flex; align-items:center; gap:6px; flex:1;">
+                    <span style="min-width: 44px; font-size:10px; color:#ffffff; font-weight:800; text-align:center; background:#2e8b47; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); padding:3px 8px 3px 4px; flex-shrink: 0;">#${p.id}</span>
+                    <strong style="font-size:12px; color:#ffffff; white-space: nowrap; flex-shrink: 0;">${p.nombre}</strong>
                     ${castigoBadge}
-                    <span style="width: 95px; font-size:9px; color:#ffffff; background:#4f1018; border:1px solid #7a1c26; padding:2px 6px; border-radius:10px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; flex-shrink: 0;">🛡️ ${t}</span>
-                    <span style="width: 138px; font-size:10px; font-family: monospace; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:2px 4px; border-radius:3px; text-align:center; flex-shrink: 0; font-weight:700;">${p.curp || 'S/CURP'}</span>
-                    <span style="width: 80px; font-size:9px; color:#ffffff; background:#194b2e; border:1px solid #52c458; padding:2px 4px; border-radius:3px; text-align:center; flex-shrink: 0; font-weight:800;">🎂 ${edadStr}</span>
+                    <span style="font-size:9px; color:#ffffff; background:#4f1018; border:1px solid #7a1c26; padding:2px 8px; border-radius:10px; font-weight: 700; white-space: nowrap; text-align: center; flex-shrink: 0;">🛡️ ${t}</span>
+                    <span style="min-width: 138px; font-size:10px; font-family: monospace; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:2px 6px; border-radius:3px; text-align:center; flex-shrink: 0; font-weight:700;">${p.curp || 'S/CURP'}</span>
+                    <span style="min-width: 80px; font-size:9px; color:#ffffff; background:#194b2e; border:1px solid #52c458; padding:2px 6px; border-radius:3px; text-align:center; flex-shrink: 0; font-weight:800;">🎂 ${edadStr}</span>
                 </div>
                 
                 ${quickCheckHtml}
 
-                <div class="player-stats-totals">
+                <div class="player-stats-totals" style="flex-shrink: 0;">
                     <span style="color:#ffffff;">👟 <span id="total_partidos_${p.id}">${p.partidos||0}</span></span>
                     <span style="color:#ffe082;">⚽ <span id="total_goles_${p.id}">${p.goles||0}</span></span>
                 </div>
-                <div class="player-controls">
+                <div class="player-controls" style="flex-shrink: 0;">
                     <button onclick="toggleVisibility('stats-${p.id}')" class="hide-in-viewer" style="font-size:9px; padding:4px 7px;">⚙️ Stats</button>
                     <button onclick="openDisciplinaModal('${t}', '${p.id}')" class="btn-disciplina hide-in-viewer" style="font-size:9px; padding:4px 7px;">⚖️</button>
                     <button onclick="deletePlayer('${t}', '${p.id}')" class="delete-btn hide-in-viewer" style="font-size:9px; padding:4px 7px;">✖</button>
@@ -1233,16 +1232,16 @@ const firebaseConfig = {
         const c = document.getElementById('tablaDelegadosContainer'); 
         juntasDelegados.sort((a, b) => a.fecha.localeCompare(b.fecha));
         let h = '<div style="display:flex; gap:6px; margin-bottom:10px; overflow-x:auto;">'; 
-        juntasDelegados.forEach(j => { h += `<div style="background:#3d0c12; color:#ffffff; border:1px solid #52c458; padding:4px 12px 4px 8px; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%); font-size:10px; font-weight:800; display:inline-flex; align-items:center; gap:6px;">📅 ${j.fecha} <button onclick="deleteJunta(${j.id})" class="delete-btn hide-in-viewer" style="padding:1px 4px; font-size:8px;">✖</button></div>`; }); 
+        juntasDelegados.forEach(j => { h += `<div style="background:#3d0c12; color:#ffffff; border:1px solid #52c458; padding:4px 12px 4px 8px; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%); font-size:10px; font-weight:800; display:inline-flex; align-items:center; gap:6px; flex-shrink:0;">📅 ${j.fecha} <button onclick="deleteJunta(${j.id})" class="delete-btn hide-in-viewer" style="padding:1px 4px; font-size:8px;">✖</button></div>`; }); 
         h += '</div>'; 
         delegados.forEach(d => { 
             let aH = ''; let faltas = 0; 
             juntasDelegados.forEach(j => { 
                 let a = d.asistencias[j.id]; 
                 if(!a) faltas++; 
-                aH += `<div style="border:1px solid #7a1c26; background:#2e090d; color:#ffffff; padding:4px 6px; font-size:9px; font-weight:700; border-radius:4px; text-align:center;">${j.fecha}<br><input type="checkbox" ${a?'checked':''} onchange="toggleAsistencia(${d.id}, ${j.id}, this)" style="accent-color:#52c458;"></div>`; 
+                aH += `<div style="border:1px solid #7a1c26; background:#2e090d; color:#ffffff; padding:4px 6px; font-size:9px; font-weight:700; border-radius:4px; text-align:center; flex-shrink:0;">${j.fecha}<br><input type="checkbox" ${a?'checked':''} onchange="toggleAsistencia(${d.id}, ${j.id}, this)" style="accent-color:#52c458;"></div>`; 
             }); 
-            h += `<div style="border:1px solid #7a1c26; border-left:4px solid #52c458; padding:8px 10px; background:linear-gradient(90deg, #194b2e 0%, #3d0c12 100%); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; border-radius:5px;"><div><strong style="color:#ffffff;">${getLogoHtml(d.equipo, 'team-logo-mini')} ${d.equipo}</strong><br><span style="color:#ffe082; font-weight:700;">${d.nombre}</span> <button onclick="deleteDelegado(${d.id})" class="delete-btn hide-in-viewer" style="padding:1px 5px; font-size:8px; margin-left:4px;">Baja</button></div><div style="display:flex; gap:4px; flex-wrap:wrap;">${aH}</div><div style="color:#ffffff; font-weight:800; background:#4f1018; border:1px solid #c62828; padding:4px 8px; border-radius:4px; white-space:nowrap;">Faltas: ${faltas}</div></div>`; 
+            h += `<div class="delegado-row-scroll" style="border:1px solid #7a1c26; border-left:4px solid #52c458; padding:8px 10px; background:linear-gradient(90deg, #194b2e 0%, #3d0c12 100%); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; border-radius:5px;"><div style="flex-shrink:0;"><strong style="color:#ffffff;">${getLogoHtml(d.equipo, 'team-logo-mini')} ${d.equipo}</strong><br><span style="color:#ffe082; font-weight:700;">${d.nombre}</span> <button onclick="deleteDelegado(${d.id})" class="delete-btn hide-in-viewer" style="padding:1px 5px; font-size:8px; margin-left:4px;">Baja</button></div><div style="display:flex; gap:4px; flex-wrap:nowrap;">${aH}</div><div style="color:#ffffff; font-weight:800; background:#4f1018; border:1px solid #c62828; padding:4px 8px; border-radius:4px; white-space:nowrap; flex-shrink:0;">Faltas: ${faltas}</div></div>`; 
         }); 
         c.innerHTML = h || '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700;">Sin delegados o juntas registradas.</p>'; 
     }

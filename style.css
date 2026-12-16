@@ -1397,3 +1397,267 @@ body.viewer-mode button:not(.tab-button):not(.logout-btn):not(.view-only-btn):no
     margin-left: 6px;
     clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%);
 }
+/* ==========================================================================
+   ADAPTACIÓN MÓVIL CON SCROLL HORIZONTAL (SIN RECORTES DE TEXTO)
+   ========================================================================== */
+
+/* Estilo de barra de scroll horizontal en tonos del torneo */
+.mobile-scroll-x::-webkit-scrollbar,
+.tab-menu::-webkit-scrollbar,
+.player-compact-row::-webkit-scrollbar,
+#standingsContainer::-webkit-scrollbar,
+#topScorersContainer::-webkit-scrollbar,
+#tablaDelegadosContainer::-webkit-scrollbar,
+#tablaAmonestadosContainer::-webkit-scrollbar,
+#tablaSuspendidosContainer::-webkit-scrollbar {
+    height: 6px;
+}
+
+.mobile-scroll-x::-webkit-scrollbar-track,
+.tab-menu::-webkit-scrollbar-track,
+.player-compact-row::-webkit-scrollbar-track,
+#standingsContainer::-webkit-scrollbar-track,
+#topScorersContainer::-webkit-scrollbar-track,
+#tablaDelegadosContainer::-webkit-scrollbar-track,
+#tablaAmonestadosContainer::-webkit-scrollbar-track,
+#tablaSuspendidosContainer::-webkit-scrollbar-track {
+    background: #220609;
+    border-radius: 4px;
+}
+
+.mobile-scroll-x::-webkit-scrollbar-thumb,
+.tab-menu::-webkit-scrollbar-thumb,
+.player-compact-row::-webkit-scrollbar-thumb,
+#standingsContainer::-webkit-scrollbar-thumb,
+#topScorersContainer::-webkit-scrollbar-thumb,
+#tablaDelegadosContainer::-webkit-scrollbar-thumb,
+#tablaAmonestadosContainer::-webkit-scrollbar-thumb,
+#tablaSuspendidosContainer::-webkit-scrollbar-thumb {
+    background: #52c458;
+    border-radius: 4px;
+}
+
+.mobile-scroll-x {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 6px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 8px;
+        overflow-x: hidden;
+    }
+
+    /* 1. Barra superior de usuario y cabecera del torneo */
+    .user-header {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        white-space: nowrap;
+    }
+
+    .user-info {
+        flex-shrink: 0;
+    }
+
+    .logout-btn {
+        flex-shrink: 0;
+    }
+
+    .tournament-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .tournament-hero-title {
+        font-size: 18px;
+        word-break: break-word;
+    }
+
+    .tournament-hero-actions {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+        padding-bottom: 4px;
+    }
+
+    /* 2. Panel de guardado y exploración de torneos */
+    .save-manager-panel {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .save-manager-panel .divider {
+        display: none;
+    }
+
+    .save-manager-controls {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+        padding-bottom: 4px;
+    }
+
+    .save-manager-input,
+    .save-manager-select {
+        min-width: 165px;
+        flex-shrink: 0;
+    }
+
+    .save-btn,
+    .load-btn,
+    .del-torneo-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    /* 3. Menú de 8 pestañas deslizable horizontalmente */
+    .tab-menu {
+        display: flex;
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 6px;
+        padding-bottom: 6px;
+        justify-content: flex-start;
+    }
+
+    .tab-button {
+        flex: 0 0 auto;
+        white-space: nowrap;
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    /* 4. Grillas generales pasan a 1 columna para dar máximo ancho a cada tarjeta */
+    .grid-2-col,
+    .grid-3-col,
+    .grid-stats-layout {
+        grid-template-columns: 1fr !important;
+        gap: 12px;
+    }
+
+    /* 5. Listas de Equipos y Canchas (Pestaña 1) */
+    .entity-item-card {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap !important;
+        gap: 12px;
+        white-space: nowrap;
+    }
+
+    .entity-item-card > div {
+        flex-shrink: 0;
+    }
+
+    /* 6. Calendario y Filas de Partidos (Pestaña 2) */
+    .jornada-content {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+    }
+
+    .match-row {
+        min-width: 680px;
+        white-space: nowrap;
+    }
+
+    .match-team {
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+        max-width: none !important;
+    }
+
+    .rest-team {
+        min-width: 520px;
+        white-space: nowrap;
+    }
+
+    /* 7. Plantilla y Buscador de Jugadores (Pestaña 3) */
+    .player-compact-row {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+    }
+
+    .player-row-header {
+        min-width: 720px;
+        flex-wrap: nowrap !important;
+        white-space: nowrap;
+    }
+
+    .player-identity strong,
+    .player-identity span {
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+        max-width: none !important;
+        width: auto !important;
+    }
+
+    /* 8. Tablas de Estadísticas, Disciplina y Admin (Pestañas 4, 6 y 8) */
+    #standingsContainer,
+    #topScorersContainer,
+    #tablaDelegadosContainer,
+    #tablaAmonestadosContainer,
+    #tablaSuspendidosContainer {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 6px;
+    }
+
+    .standings-table {
+        min-width: 540px;
+        white-space: nowrap;
+    }
+
+    .standings-table th,
+    .standings-table td {
+        white-space: nowrap;
+        padding: 6px 8px;
+    }
+
+    .admin-table {
+        min-width: 520px;
+        white-space: nowrap;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        white-space: nowrap;
+    }
+
+    /* 9. Fila de asistencia de Delegados (Pestaña 5) */
+    .delegado-row-scroll {
+        min-width: 560px;
+        white-space: nowrap;
+    }
+
+    /* 10. Tarjetas de Solicitudes Pendientes (Pestaña 8) */
+    .pending-request-card {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap !important;
+        white-space: nowrap;
+    }
+
+    .pending-request-info,
+    .pending-request-actions {
+        flex-shrink: 0;
+        flex-wrap: nowrap !important;
+    }
+}
