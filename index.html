@@ -145,11 +145,11 @@
                     <h2>🛡️ Equipos Participantes</h2>
                     <div class="hide-in-viewer">
                         <div style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap;">
-                            <div class="form-group" style="flex: 2; margin: 0;">
+                            <div class="form-group" style="flex: 2; min-width: 150px; margin: 0;">
                                 <label>Nombre del Club:</label>
                                 <input type="text" id="teamName" placeholder="Ej. Atlético Reynosa...">
                             </div>
-                            <div class="form-group" style="flex: 1.3; margin: 0;">
+                            <div class="form-group" style="flex: 1.3; min-width: 130px; margin: 0;">
                                 <label>Escudo (Opcional):</label>
                                 <input type="file" id="teamLogoInput" accept="image/*" style="height: 30px; font-size: 10px; padding: 4px;">
                             </div>
@@ -158,7 +158,8 @@
                     </div>
                     <button class="toggle-visibility-btn" onclick="toggleVisibility('teamsListContainer')">👁️ Mostrar / Ocultar Lista de Equipos</button>
                     <div id="teamsListContainer" style="display: block; margin-top: 10px;">
-                        <div id="teamsList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+                        <div class="scroll-hint-mobile">⇆ Desliza hacia los lados si el nombre es muy largo</div>
+                        <div id="teamsList" class="mobile-scroll-x"></div>
                     </div>
                 </div>
 
@@ -167,7 +168,7 @@
                     <h2>🏟️ Sedes y Campos Oficiales</h2>
                     <div class="hide-in-viewer">
                         <div style="display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap;">
-                            <div class="form-group" style="flex: 1; margin: 0;">
+                            <div class="form-group" style="flex: 1; min-width: 160px; margin: 0;">
                                 <label>Nombre de la Cancha:</label>
                                 <input type="text" id="campoName" placeholder="Ej. Campo 1 - Estadio Principal...">
                             </div>
@@ -176,7 +177,7 @@
                     </div>
                     <button class="toggle-visibility-btn" onclick="toggleVisibility('camposListContainer')">👁️ Mostrar / Ocultar Canchas Registradas</button>
                     <div id="camposListContainer" style="display: block; margin-top: 10px;">
-                        <div id="camposList" style="display: flex; flex-direction: column; gap: 6px;"></div>
+                        <div id="camposList" class="mobile-scroll-x"></div>
                     </div>
                 </div>
             </div>
@@ -212,6 +213,7 @@
 
             <div class="dashboard-card card-accent-green">
                 <h2>📅 Calendario Oficial y Marcadores</h2>
+                <div class="scroll-hint-mobile">⇆ Desliza cada jornada hacia los lados para ver cancha, horario y fotos</div>
                 <div id="matchesContainer"></div>
             </div>
         </div>
@@ -263,7 +265,8 @@
                         </select>
                     </div>
                 </div>
-                <div id="playersList"></div>
+                <div class="scroll-hint-mobile">⇆ Desliza la lista hacia los lados para ver CURP, edad y controles</div>
+                <div id="playersList" class="mobile-scroll-x"></div>
             </div>
 
             <div class="dashboard-card card-accent-green">
@@ -275,20 +278,23 @@
                 
                 <button class="toggle-visibility-btn" onclick="toggleVisibility('searchResultsContainer')">👁️ Mostrar / Ocultar Resultados de Búsqueda</button>
                 <div id="searchResultsContainer" style="display: none; margin-top: 12px; border-top: 1px dashed #7a1c26; padding-top: 12px;">
-                    <div id="searchResults"></div>
+                    <div class="scroll-hint-mobile">⇆ Desliza hacia los lados para ver la fila completa</div>
+                    <div id="searchResults" class="mobile-scroll-x"></div>
                 </div>
             </div>
         </div>
 
-        <!-- PESTAÑA 4: ESTADÍSTICAS (2 COLUMNAS: TABLA GENERAL + GOLEADORES) -->
+        <!-- PESTAÑA 4: ESTADÍSTICAS (2 COLUMNAS EN PC / 1 COLUMNA CON SCROLL EN CELULAR) -->
         <div id="tab-estadisticas" class="tab-content">
             <div class="grid-stats-layout">
                 <div class="dashboard-card card-accent-green">
                     <h2>📊 Tabla General de Posiciones</h2>
+                    <div class="scroll-hint-mobile">⇆ Desliza la tabla hacia los lados para ver JJ, JG, JE, JP, GF, GC, DG y PTS</div>
                     <div id="standingsContainer" class="mobile-scroll-x"></div>
                 </div>
                 <div class="dashboard-card card-accent-green">
                     <h2>⚽ Tabla de Goleo Individual</h2>
+                    <div class="scroll-hint-mobile">⇆ Desliza la tabla hacia los lados para ver club y goles</div>
                     <div id="topScorersContainer" class="mobile-scroll-x"></div>
                 </div>
             </div>
@@ -317,6 +323,7 @@
 
             <div class="dashboard-card card-accent-green">
                 <h2>📋 Control de Asistencia de Delegados</h2>
+                <div class="scroll-hint-mobile">⇆ Desliza la tabla hacia los lados para ver todas las fechas y faltas</div>
                 <div id="tablaDelegadosContainer" class="mobile-scroll-x"></div>
             </div>
 
@@ -353,16 +360,18 @@
             <div class="grid-2-col">
                 <div class="dashboard-card card-accent-green">
                     <h2>🟨 Jugadores Amonestados</h2>
+                    <div class="scroll-hint-mobile">⇆ Desliza hacia los lados para ver la tabla completa</div>
                     <div id="tablaAmonestadosContainer" class="mobile-scroll-x"></div>
                 </div>
                 <div class="dashboard-card card-accent-red">
                     <h2>🟥 Jugadores Suspendidos</h2>
+                    <div class="scroll-hint-mobile">⇆ Desliza hacia los lados para ver la tabla completa</div>
                     <div id="tablaSuspendidosContainer" class="mobile-scroll-x"></div>
                 </div>
             </div>
         </div>
 
-        <!-- PESTAÑA 7: UNIFORMES -->
+        <!-- PESTAÑA 7: UNIFORMES (1 POR FILA EN CELULAR) -->
         <div id="tab-uniformes" class="tab-content">
             <div class="dashboard-card card-accent-green">
                 <h2>👕 Galería Oficial de Uniformes</h2>
@@ -376,6 +385,7 @@
             <!-- PANEL MAESTRO DE USUARIOS -->
             <div class="dashboard-card card-accent-red">
                 <h2>👑 Panel Maestro de Usuarios y Permisos</h2>
+                <div class="scroll-hint-mobile">⇆ Desliza la tabla hacia los lados para cambiar niveles</div>
                 <div class="mobile-scroll-x">
                     <table class="admin-table">
                         <thead><tr><th>Usuario / Correo</th><th>Estado / Nivel</th><th>Asignar Rol</th></tr></thead>
@@ -388,7 +398,8 @@
             <div class="dashboard-card card-accent-green">
                 <h2>📩 Solicitudes Nuevas por Aprobar <span id="pendingCountBadge" class="pending-badge-counter">0</span></h2>
                 <p style="font-size: 12px; color: #ffe082; font-weight: 600; margin-top: 0; margin-bottom: 12px;">Cuando un usuario nuevo crea su cuenta, su solicitud llega aquí para que puedas aceptarla y asignarle su nivel de acceso.</p>
-                <div id="pendingRequestsContainer">
+                <div class="scroll-hint-mobile">⇆ Desliza hacia los lados para elegir rol y aceptar o rechazar</div>
+                <div id="pendingRequestsContainer" class="mobile-scroll-x">
                     <p style="font-size: 11px; color: #ffe082;">Buscando solicitudes...</p>
                 </div>
             </div>
@@ -520,8 +531,8 @@ const firebaseConfig = {
     let currentViewedOwnerEmail = null; let currentViewedTournamentName = null;
     
     function getLogoHtml(teamName, sizeClass) {
-        if (teamLogos[teamName]) { return `<img src="${teamLogos[teamName]}" class="${sizeClass}" alt="${teamName}" loading="lazy">`; }
-        return `<span style="font-size: ${sizeClass === 'team-logo-mini' ? '13px' : '17px'}; margin: 0 4px;">🛡️</span>`;
+        if (teamLogos[teamName]) { return `<img src="${teamLogos[teamName]}" class="${sizeClass}" alt="${teamName}" loading="lazy" style="flex-shrink:0;">`; }
+        return `<span style="font-size: ${sizeClass === 'team-logo-mini' ? '13px' : '17px'}; margin: 0 2px; flex-shrink:0;">🛡️</span>`;
     }
 
     function updateAppTitle(name) { currentTournamentName = name; document.getElementById('tNameSpan').innerText = name; }
@@ -690,16 +701,14 @@ const firebaseConfig = {
                         <span class="pending-request-email">➔ 👤 ${doc.id}</span>
                         <span class="pending-request-meta">⏳ ${fechaTxt}</span>
                     </div>
-                    <div class="pending-request-actions">
-                        <select id="approve-role-${safeId}" class="admin-select" style="width: 175px;">
-                            <option value="2">Nivel 2 - Creador</option>
-                            <option value="4">Nivel 4 - Espectador</option>
-                            <option value="3">Nivel 3 - Prensa</option>
-                            <option value="1">Nivel 1 - Admin</option>
-                        </select>
-                        <button onclick="aprobarSolicitudCuenta('${doc.id}', '${safeId}')" style="height: 28px; padding: 0 12px;">✅ Aceptar Cuenta ➔</button>
-                        <button onclick="rechazarSolicitudCuenta('${doc.id}')" class="delete-btn" style="height: 28px; padding: 0 10px;">✖ Rechazar</button>
-                    </div>
+                    <select id="approve-role-${safeId}" class="admin-select pending-role-select">
+                        <option value="2">Nivel 2 - Creador</option>
+                        <option value="4">Nivel 4 - Espectador</option>
+                        <option value="3">Nivel 3 - Prensa</option>
+                        <option value="1">Nivel 1 - Admin</option>
+                    </select>
+                    <button onclick="aprobarSolicitudCuenta('${doc.id}', '${safeId}')" class="pending-btn-accept">✅ Aceptar Cuenta ➔</button>
+                    <button onclick="rechazarSolicitudCuenta('${doc.id}')" class="delete-btn pending-btn-reject">✖ Rechazar</button>
                 </div>`;
             } else { 
                 htmlRegistrados += rowHtml; 
@@ -717,7 +726,7 @@ const firebaseConfig = {
 
         if (pendingContainer) {
             pendingContainer.innerHTML = pendingCount > 0 
-                ? htmlCardsSolicitudes 
+                ? `<div class="pending-requests-list">${htmlCardsSolicitudes}</div>`
                 : '<p style="font-size:12px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:10px; border-radius:5px; text-align:center; font-weight:700; margin:0;">✅ No hay cuentas nuevas pendientes por aprobar.</p>';
         }
     }
@@ -761,8 +770,17 @@ const firebaseConfig = {
     function renderCamposList() { 
         const el = document.getElementById('camposList'); 
         let htmlStr = ''; 
-        campos.forEach(c => { htmlStr += `<div class="entity-item-card"><span style="color: #ffffff; font-weight: 700;">➔ 🏟️ ${c}</span><button onclick="deleteCampo('${c}')" class="delete-btn hide-in-viewer" style="padding: 3px 7px; font-size: 9px;">✖</button></div>`; }); 
-        el.innerHTML = htmlStr || '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; text-align:center; font-weight:700;">Sin canchas registradas.</p>';
+        campos.forEach(c => {
+            htmlStr += `<div class="entity-item-card">
+                <span style="color: #ffffff; font-weight: 700;">➔ 🏟️ ${c}</span>
+                <div class="entity-card-actions">
+                    <button onclick="deleteCampo('${c}')" class="delete-btn hide-in-viewer" style="padding: 3px 7px; font-size: 9px;">✖</button>
+                </div>
+            </div>`;
+        }); 
+        el.innerHTML = htmlStr 
+            ? `<div class="entity-list-inner">${htmlStr}</div>` 
+            : '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; text-align:center; font-weight:700; margin:0;">Sin canchas registradas.</p>';
     }
     
     function addTeam() { 
@@ -826,9 +844,18 @@ const firebaseConfig = {
         const el = document.getElementById('teamsList'); 
         let htmlStr = ''; 
         teams.forEach(t => { 
-            htmlStr += `<div class="entity-item-card"> <div style="display:flex; align-items:center; color:#ffffff;">${getLogoHtml(t, 'team-logo-medium')} <strong>${t}</strong></div> <div style="display:flex; gap:4px;"><button onclick="renameTeam('${t}')" class="hide-in-viewer btn-secondary" style="padding:3px 7px; font-size:9px;">✏️ Nom</button><button onclick="triggerLogoEdit('${t}')" class="hide-in-viewer" style="padding:3px 7px; font-size:9px;">📸 Logo</button><button onclick="deleteTeam('${t}')" class="delete-btn hide-in-viewer" style="padding:3px 7px; font-size:9px;">✖</button></div></div>`; 
+            htmlStr += `<div class="entity-item-card">
+                <div class="cell-flex" style="color:#ffffff;">${getLogoHtml(t, 'team-logo-medium')} <strong>${t}</strong></div>
+                <div class="entity-card-actions">
+                    <button onclick="renameTeam('${t}')" class="hide-in-viewer btn-secondary" style="padding:3px 7px; font-size:9px;">✏️ Nom</button>
+                    <button onclick="triggerLogoEdit('${t}')" class="hide-in-viewer" style="padding:3px 7px; font-size:9px;">📸 Logo</button>
+                    <button onclick="deleteTeam('${t}')" class="delete-btn hide-in-viewer" style="padding:3px 7px; font-size:9px;">✖</button>
+                </div>
+            </div>`; 
         }); 
-        el.innerHTML = htmlStr || '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; text-align:center; font-weight:700;">Sin equipos registrados.</p>';
+        el.innerHTML = htmlStr 
+            ? `<div class="entity-list-inner">${htmlStr}</div>` 
+            : '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; text-align:center; font-weight:700; margin:0;">Sin equipos registrados.</p>';
     }
 
     function triggerUniformEdit(teamName) { editingTeamUniform = teamName; document.getElementById('globalUniformEditor').click(); }
@@ -868,31 +895,36 @@ const firebaseConfig = {
             return;
         }
 
+        const isViewer = currentUserRole >= 3;
         let htmlStr = '';
         teams.forEach(t => {
             let imgContent = '<div class="uniform-placeholder">👕<br>Sin foto</div>';
-            let onclickImg = `onclick="triggerUniformEdit('${t}')"`;
+            let boxAttrs = isViewer ? '' : `onclick="triggerUniformEdit('${t}')"`;
             let deleteBtn = '';
 
             if (teamUniforms[t]) {
                 imgContent = `<img src="${teamUniforms[t]}" alt="Uniforme de ${t}" loading="lazy">`;
-                onclickImg = `onclick="verImagenCompleta('${teamUniforms[t]}')" class="uniform-zoom-btn"`;
-                deleteBtn = `<button onclick="deleteUniform('${t}')" class="delete-btn hide-in-viewer uniform-btn">✖ Quitar</button>`;
+                boxAttrs = `onclick="verImagenCompleta('${teamUniforms[t]}')"`;
+                if (!isViewer) {
+                    deleteBtn = `<button onclick="deleteUniform('${t}')" class="delete-btn uniform-btn">✖ Quitar</button>`;
+                }
             }
 
             htmlStr += `
             <div class="uniform-card">
-                <div class="uniform-title">${getLogoHtml(t, 'team-logo-mini')} ${t}</div>
-                <div class="uniform-img-box hide-in-viewer" ${onclickImg}>
+                <div class="uniform-title">
+                    <div class="cell-flex" style="justify-content: center;">
+                        ${getLogoHtml(t, 'team-logo-mini')} <span>${t}</span>
+                    </div>
+                </div>
+                <div class="uniform-img-box ${teamUniforms[t] ? 'uniform-zoom-btn' : ''}" ${boxAttrs}>
                     ${imgContent}
                 </div>
-                <div class="uniform-img-box uniform-zoom-btn" style="${teamUniforms[t] ? '' : 'display: none !important;'}" onclick="verImagenCompleta('${teamUniforms[t]}')">
-                    ${teamUniforms[t] ? `<img src="${teamUniforms[t]}" alt="Uniforme" loading="lazy">` : ''}
-                </div>
-                <div class="uniform-controls hide-in-viewer">
+                ${!isViewer ? `
+                <div class="uniform-controls">
                     <button onclick="triggerUniformEdit('${t}')" class="uniform-btn">📸 Subir Foto</button>
                     ${deleteBtn}
-                </div>
+                </div>` : ''}
             </div>`;
         });
         grid.innerHTML = htmlStr;
@@ -954,18 +986,34 @@ const firebaseConfig = {
             if (fTeam !== "" && iterMatches.length === 0 && iterDescansos.length === 0) return; 
             
             let h = `<div class="jornada-header-toggle" onclick="toggleJornadaVisibility(${jor.id})"><div style="font-size: 13px; font-weight: 700;"><span id="icon-jor-${jor.id}" style="margin-right: 8px; color:#ffe082;">▼</span>${jor.nombre} <span style="color:#ffe082; margin-left:6px;">❯❯</span></div><button onclick="event.stopPropagation(); deleteJornada(${jor.id})" class="delete-btn hide-in-viewer" style="padding:2px 7px; font-size:9px;">Eliminar</button></div>`; 
-            let cnt = `<div id="jornada-content-${jor.id}" class="jornada-content" style="display: block;">`; 
+            let cnt = `<div id="jornada-content-${jor.id}" class="jornada-content" style="display: block;"><div class="jornada-scroll-inner">`; 
             
             iterMatches.forEach(m => { 
                 let gL = m.golesLocal !== null ? m.golesLocal : ''; let gV = m.golesVisitante !== null ? m.golesVisitante : ''; let mH = m.hora || ''; let sCL = opC; if(m.campo) sCL = sCL.replace(`value="${m.campo}"`, `value="${m.campo}" selected`); 
-                cnt += `<div class="match-row"><span class="match-team left" title="${m.local}">${m.local} ${getLogoHtml(m.local, 'team-logo-mini')}</span><input type="number" value="${gL}" oninput="autoSaveScore(${m.id}, 'local', this.value)" placeholder="-"><span class="vs">VS</span><input type="number" value="${gV}" oninput="autoSaveScore(${m.id}, 'visitante', this.value)" placeholder="-"><span class="match-team right" title="${m.visitante}">${getLogoHtml(m.visitante, 'team-logo-mini')} ${m.visitante}</span><select class="campo-select" onchange="autoSaveCampo(${m.id}, this.value)">${sCL}</select><input type="text" value="${mH}" onchange="autoSaveHora(${m.id}, this.value)" class="time-select" placeholder="Horario"><button onclick="openEvidenciasModal(${m.id})" class="view-only-btn match-grid-btn">📸 Fotos</button><button onclick="deleteMatch(${m.id})" class="delete-btn hide-in-viewer match-grid-btn">✖</button></div>`; 
+                cnt += `<div class="match-row">
+                    <span class="match-team left" title="${m.local}"><span>${m.local}</span> ${getLogoHtml(m.local, 'team-logo-mini')}</span>
+                    <input type="number" value="${gL}" oninput="autoSaveScore(${m.id}, 'local', this.value)" placeholder="-">
+                    <span class="vs">VS</span>
+                    <input type="number" value="${gV}" oninput="autoSaveScore(${m.id}, 'visitante', this.value)" placeholder="-">
+                    <span class="match-team right" title="${m.visitante}">${getLogoHtml(m.visitante, 'team-logo-mini')} <span>${m.visitante}</span></span>
+                    <select class="campo-select" onchange="autoSaveCampo(${m.id}, this.value)">${sCL}</select>
+                    <input type="text" value="${mH}" onchange="autoSaveHora(${m.id}, this.value)" class="time-select" placeholder="Horario">
+                    <button onclick="openEvidenciasModal(${m.id})" class="view-only-btn match-grid-btn">📸 Fotos</button>
+                    <button onclick="deleteMatch(${m.id})" class="delete-btn hide-in-viewer match-grid-btn">✖</button>
+                </div>`; 
             }); 
             iterDescansos.forEach(d => { 
                 let eq = typeof d === 'string' ? d : d.equipo; let b = typeof d === 'string' ? false : (d.bono || false); let chk = b ? 'checked' : ''; 
-                cnt += `<div class="rest-team"><span>➔ Descansa: <strong style="color:#ffe082;">${getLogoHtml(eq, 'team-logo-mini')} ${eq}</strong></span><label style="background:#4f1018; padding:3px 8px; border-radius:4px; border:1px solid #52c458; font-size:10px; color:#ffffff; margin:0; display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleBonoDescanso(${jor.id}, '${eq}', this.checked)" ${chk} style="margin:0; accent-color:#52c458;"> Otorgar Bono (+3 pts)</label><button onclick="removeRest(${jor.id}, '${eq}')" class="delete-btn hide-in-viewer" style="padding:2px 6px; font-size:9px;">✖</button></div>`; 
+                cnt += `<div class="rest-team">
+                    <div class="cell-flex"><span>➔ Descansa:</span> ${getLogoHtml(eq, 'team-logo-mini')} <strong style="color:#ffe082;">${eq}</strong></div>
+                    <div class="cell-flex" style="gap:10px;">
+                        <label style="background:#4f1018; padding:3px 8px; border-radius:4px; border:1px solid #52c458; font-size:10px; color:#ffffff; margin:0; display:inline-flex; align-items:center; gap:4px;"><input type="checkbox" onchange="toggleBonoDescanso(${jor.id}, '${eq}', this.checked)" ${chk} style="margin:0; accent-color:#52c458;"> Otorgar Bono (+3 pts)</label>
+                        <button onclick="removeRest(${jor.id}, '${eq}')" class="delete-btn hide-in-viewer" style="padding:2px 6px; font-size:9px;">✖</button>
+                    </div>
+                </div>`; 
             }); 
-            cnt += `</div>`; 
-            htmlContent += `<div>${h}${cnt}</div>`; 
+            cnt += `</div></div>`; 
+            htmlContent += `<div style="margin-bottom:10px;">${h}${cnt}</div>`; 
         }); 
         c.innerHTML = htmlContent;
     }
@@ -983,7 +1031,7 @@ const firebaseConfig = {
 
     function renderStandings() { 
         const c = document.getElementById('standingsContainer'); 
-        c.innerHTML = ''; if (teams.length === 0) { c.innerHTML = '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700;">Registra equipos para visualizar la tabla.</p>'; return; }
+        c.innerHTML = ''; if (teams.length === 0) { c.innerHTML = '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700; margin:0;">Registra equipos para visualizar la tabla.</p>'; return; }
         let st = {}; teams.forEach(t => st[t] = { n: t, jj: 0, jg: 0, je: 0, jp: 0, gf: 0, gc: 0, dg: 0, pts: 0 }); 
         matches.forEach(m => { if (st[m.local] && st[m.visitante]) { if (m.golesLocal !== null && m.golesVisitante !== null) { st[m.local].jj++; st[m.visitante].jj++; st[m.local].gf += m.golesLocal; st[m.local].gc += m.golesVisitante; st[m.visitante].gf += m.golesVisitante; st[m.visitante].gc += m.golesLocal; if (m.golesLocal > m.golesVisitante) { st[m.local].jg++; st[m.local].pts += 3; st[m.visitante].jp++; } else if (m.golesLocal < m.golesVisitante) { st[m.visitante].jg++; st[m.visitante].pts += 3; st[m.local].jp++; } else { st[m.local].je++; st[m.visitante].je++; st[m.local].pts++; st[m.visitante].pts++; } } } }); 
         jornadas.forEach(jor => { jor.descansos.forEach(d => { let eq = typeof d === 'string' ? d : d.equipo; let b = typeof d === 'string' ? false : (d.bono || false); if(b && st[eq]) { st[eq].jj++; st[eq].jg++; st[eq].gf += 2; st[eq].pts += 3; } }); }); 
@@ -991,23 +1039,36 @@ const firebaseConfig = {
         let arr = Object.values(st); arr.forEach(e => e.dg = e.gf - e.gc); 
         arr.sort((a, b) => { if (b.pts !== a.pts) return b.pts - a.pts; if (b.dg !== a.dg) return b.dg - a.dg; return b.gf - a.gf; }); 
         
-        let h = `<table class="standings-table">
+        let h = `<table class="standings-table tabla-general-grid">
             <thead>
                 <tr>
-                    <th style="width:28px;">#</th>
-                    <th class="team-name" style="color:#ffffff;">Club</th>
-                    <th style="width:32px;">JJ</th>
-                    <th style="width:32px;">JG</th>
-                    <th style="width:32px;">JE</th>
-                    <th style="width:32px;">JP</th>
-                    <th style="width:32px;">GF</th>
-                    <th style="width:32px;">GC</th>
-                    <th style="width:32px;">DG</th>
-                    <th style="width:42px; background-color:#2e8b47; color:#ffffff;">PTS</th>
+                    <th class="col-rank">#</th>
+                    <th class="col-club team-name" style="color:#ffffff;">Club</th>
+                    <th class="col-num">JJ</th>
+                    <th class="col-num">JG</th>
+                    <th class="col-num">JE</th>
+                    <th class="col-num">JP</th>
+                    <th class="col-num">GF</th>
+                    <th class="col-num">GC</th>
+                    <th class="col-num">DG</th>
+                    <th class="col-pts" style="background-color:#2e8b47; color:#ffffff;">PTS</th>
                 </tr>
             </thead>
             <tbody>`; 
-        arr.forEach((e, i) => h += `<tr><td><strong style="color:${i===0?'#ffe082':'#ffffff'};">${i===0?'▸':''}${i+1}</strong></td><td class="team-name">${getLogoHtml(e.n, 'team-logo-mini')} ${e.n}</td><td>${e.jj}</td><td>${e.jg}</td><td>${e.je}</td><td>${e.jp}</td><td>${e.gf}</td><td>${e.gc}</td><td style="color:#ffe082;">${e.dg}</td><td style="font-weight:800; color:#ffffff; background-color:#4f1018;">${e.pts}</td></tr>`); 
+        arr.forEach((e, i) => {
+            h += `<tr>
+                <td class="col-rank"><strong style="color:${i===0?'#ffe082':'#ffffff'};">${i===0?'▸':''}${i+1}</strong></td>
+                <td class="col-club team-name"><div class="cell-flex">${getLogoHtml(e.n, 'team-logo-mini')} <span>${e.n}</span></div></td>
+                <td class="col-num">${e.jj}</td>
+                <td class="col-num">${e.jg}</td>
+                <td class="col-num">${e.je}</td>
+                <td class="col-num">${e.jp}</td>
+                <td class="col-num">${e.gf}</td>
+                <td class="col-num">${e.gc}</td>
+                <td class="col-num" style="color:#ffe082;">${e.dg}</td>
+                <td class="col-pts" style="font-weight:800; color:#ffffff; background-color:#4f1018;">${e.pts}</td>
+            </tr>`;
+        }); 
         c.innerHTML = h + `</tbody></table>`; 
     }
     
@@ -1018,8 +1079,27 @@ const firebaseConfig = {
             playersByTeam[t].forEach(p => tJ.push({ nombre: p.nombre, equipo: t, goles: p.goles || 0 })); 
         } 
         tJ.sort((a, b) => b.goles - a.goles); 
-        let h = `<table class="standings-table"><thead><tr><th style="width:28px;">#</th><th class="team-name" style="color:#ffffff;">Jugador</th><th class="team-name" style="color:#ffffff;">Club</th><th style="width:44px; background-color:#2e8b47; color:#ffffff;">Goles</th></tr></thead><tbody>`; 
-        tJ.slice(0, 15).forEach((j, i) => h += `<tr><td><strong style="color:${i===0?'#ffe082':'#ffffff'};">${i===0?'▸':''}${i+1}</strong></td><td class="team-name">${j.nombre}</td><td class="team-name">${getLogoHtml(j.equipo, 'team-logo-mini')} ${j.equipo}</td><td style="font-weight:800; color:#ffe082; background-color:#4f1018;">${j.goles}</td></tr>`); 
+        if (tJ.length === 0) {
+            c.innerHTML = '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700; margin:0;">Sin jugadores registrados todavía.</p>';
+            return;
+        }
+        let h = `<table class="standings-table tabla-goleo-grid">
+            <thead>
+                <tr>
+                    <th class="col-rank">#</th>
+                    <th class="col-player team-name" style="color:#ffffff;">Jugador</th>
+                    <th class="col-club team-name" style="color:#ffffff;">Club</th>
+                    <th class="col-goles" style="background-color:#2e8b47; color:#ffffff;">Goles</th>
+                </tr>
+            </thead><tbody>`; 
+        tJ.slice(0, 15).forEach((j, i) => {
+            h += `<tr>
+                <td class="col-rank"><strong style="color:${i===0?'#ffe082':'#ffffff'};">${i===0?'▸':''}${i+1}</strong></td>
+                <td class="col-player team-name">${j.nombre}</td>
+                <td class="col-club team-name"><div class="cell-flex">${getLogoHtml(j.equipo, 'team-logo-mini')} <span>${j.equipo}</span></div></td>
+                <td class="col-goles" style="font-weight:800; color:#ffe082; background-color:#4f1018;">${j.goles}</td>
+            </tr>`;
+        }); 
         c.innerHTML = h + `</tbody></table>`; 
     }
 
@@ -1113,14 +1193,34 @@ const firebaseConfig = {
         p.partidos = tP; p.goles = tG; 
         
         interceptCloudUpdates(); 
-        document.getElementById(`total_partidos_${id}`).innerText = tP; 
-        document.getElementById(`total_goles_${id}`).innerText = tG; 
+        document.querySelectorAll(`[id="total_partidos_${id}"]`).forEach(el => el.innerText = tP);
+        document.querySelectorAll(`[id="total_goles_${id}"]`).forEach(el => el.innerText = tG);
+    }
+
+    function buildPlayersHeaderHTML() {
+        const isViewer = currentUserRole >= 3;
+        const qJId = document.getElementById('quickJornadaSelect')?.value;
+        const hasQuick = !!(qJId && qJId !== "" && !isViewer);
+        const modClass = isViewer ? 'is-viewer-row' : (hasQuick ? 'has-quick-check' : '');
+        const quickLabel = hasQuick ? `<div class="player-col-quick">Lista J${jornadas.findIndex(j => j.id == qJId) + 1}</div>` : '';
+        const actionsLabel = isViewer ? '' : `<div class="player-col-actions">Acciones</div>`;
+
+        return `<div class="player-grid-row player-grid-header ${modClass}">
+            <div class="player-col-num">#</div>
+            <div class="player-col-name">Jugador</div>
+            <div class="player-col-club">Club</div>
+            <div class="player-col-curp">CURP</div>
+            <div class="player-col-age">Edad</div>
+            ${quickLabel}
+            <div class="player-col-stats">PJ / G</div>
+            ${actionsLabel}
+        </div>`;
     }
     
     function renderPlayersList() { 
         const t = document.getElementById('teamSelectPlayers').value; 
         const l = document.getElementById('playersList'); 
-        if (!t || !playersByTeam[t]) { l.innerHTML = '<p style="font-size:12px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:10px; border-radius:6px; text-align:center; font-weight:700;">Selecciona un equipo arriba para administrar su plantilla.</p>'; return; }
+        if (!t || !playersByTeam[t]) { l.innerHTML = '<p style="font-size:12px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:10px; border-radius:6px; text-align:center; font-weight:700; margin:0;">Selecciona un equipo arriba para administrar su plantilla.</p>'; return; }
         
         let pList = [...playersByTeam[t]];
         pList.sort((a, b) => {
@@ -1130,9 +1230,14 @@ const firebaseConfig = {
             return a.id.localeCompare(b.id);
         });
 
-        let htmlStr = '';
+        if (pList.length === 0) {
+            l.innerHTML = '<p style="font-size:12px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:10px; border-radius:6px; text-align:center; font-weight:700; margin:0;">Este equipo aún no tiene jugadores registrados.</p>';
+            return;
+        }
+
+        let htmlStr = buildPlayersHeaderHTML();
         pList.forEach(p => htmlStr += buildPlayerCardHTML(t, p)); 
-        l.innerHTML = htmlStr || '<p style="font-size:12px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:10px; border-radius:6px; text-align:center; font-weight:700;">Este equipo aún no tiene jugadores registrados.</p>';
+        l.innerHTML = `<div class="players-table-inner">${htmlStr}</div>`;
     }
     
     let searchTimer;
@@ -1166,15 +1271,19 @@ const firebaseConfig = {
 
         if (arrJugadores.length === 0) { r.innerHTML = '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; margin: 4px 0; font-weight:700;">No se encontraron jugadores.</p>'; return; }
         
-        let htmlStr = '';
+        let htmlStr = buildPlayersHeaderHTML();
         arrJugadores.forEach(data => { htmlStr += buildPlayerCardHTML(data.team, data.player); });
-        r.innerHTML = htmlStr;
+        r.innerHTML = `<div class="players-table-inner">${htmlStr}</div>`;
     }
 
     function buildPlayerCardHTML(t, p) { 
         const edadStr = calcularEdadDesdeCURP(p.curp);
+        const isViewer = currentUserRole >= 3;
+        const qJId = document.getElementById('quickJornadaSelect')?.value;
+        const hasQuick = !!(qJId && qJId !== "" && !isViewer);
+        const modClass = isViewer ? 'is-viewer-row' : (hasQuick ? 'has-quick-check' : '');
 
-        let jH = `<div id="stats-${p.id}" class="player-stats-menu hide-in-viewer">`;
+        let jH = `<div id="stats-${p.id}" class="player-stats-menu hide-in-viewer" style="display:none;">`;
         jornadas.forEach((j, i) => { 
             const s = p.jornadasStats?.[j.id] || { jugado: false, goles: 0 }; 
             const ch = s.jugado ? 'checked' : ''; 
@@ -1182,68 +1291,128 @@ const firebaseConfig = {
         }); 
         jH += `</div>`; 
 
-        let castigoBadge = p.castigadoActivo ? `<span class="badge-sancion">⚠️ Sancionado</span>` : '';
+        let castigoBadge = p.castigadoActivo ? `<span class="badge-sancion" style="margin-left:4px;">⚠️</span>` : '';
 
-        const qJId = document.getElementById('quickJornadaSelect')?.value;
         let quickCheckHtml = '';
-        if (qJId && qJId !== "") {
+        if (hasQuick) {
             const isChecked = p.jornadasStats && p.jornadasStats[qJId] && p.jornadasStats[qJId].jugado ? 'checked' : '';
-            quickCheckHtml = `<div class="hide-in-viewer" style="background:#4f1018; border:1px solid #52c458; padding:3px 7px; border-radius:4px; display:flex; align-items:center; gap:4px; font-size:10px; color:#ffffff; font-weight:800; margin-right: 8px; flex-shrink: 0;">
-                <input type="checkbox" class="sync-chk-${p.id}-${qJId}" ${isChecked} onchange="updatePlayerStat('${t}', '${p.id}', '${qJId}', 'jugado', this)" style="margin:0; width:auto; height:auto; accent-color:#52c458;"> Jugó J${jornadas.findIndex(j=>j.id==qJId)+1}
+            quickCheckHtml = `<div class="player-col-quick">
+                <label style="background:#4f1018; border:1px solid #52c458; padding:3px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px; font-size:10px; color:#ffffff; font-weight:800; margin:0; cursor:pointer;">
+                    <input type="checkbox" class="sync-chk-${p.id}-${qJId}" ${isChecked} onchange="updatePlayerStat('${t}', '${p.id}', '${qJId}', 'jugado', this)" style="margin:0; width:auto; height:auto; accent-color:#52c458;"> J${jornadas.findIndex(j=>j.id==qJId)+1}
+                </label>
             </div>`;
         }
+
+        const actionsHtml = isViewer ? '' : `<div class="player-col-actions">
+            <button onclick="toggleStatsMenu('stats-${p.id}')" style="font-size:9px; padding:4px 7px;">⚙️ Stats</button>
+            <button onclick="openDisciplinaModal('${t}', '${p.id}')" class="btn-disciplina" style="font-size:9px; padding:4px 7px;">⚖️</button>
+            <button onclick="deletePlayer('${t}', '${p.id}')" class="delete-btn" style="font-size:9px; padding:4px 7px;">✖</button>
+        </div>`;
         
         return `
         <div class="player-compact-row">
-            <div class="player-row-header">
-                
-                <div class="player-identity" style="display:flex; align-items:center; gap:6px; flex:1;">
-                    <span style="min-width: 44px; font-size:10px; color:#ffffff; font-weight:800; text-align:center; background:#2e8b47; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); padding:3px 8px 3px 4px; flex-shrink: 0;">#${p.id}</span>
-                    <strong style="font-size:12px; color:#ffffff; white-space: nowrap; flex-shrink: 0;">${p.nombre}</strong>
-                    ${castigoBadge}
-                    <span style="font-size:9px; color:#ffffff; background:#4f1018; border:1px solid #7a1c26; padding:2px 8px; border-radius:10px; font-weight: 700; white-space: nowrap; text-align: center; flex-shrink: 0;">🛡️ ${t}</span>
-                    <span style="min-width: 138px; font-size:10px; font-family: monospace; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:2px 6px; border-radius:3px; text-align:center; flex-shrink: 0; font-weight:700;">${p.curp || 'S/CURP'}</span>
-                    <span style="min-width: 80px; font-size:9px; color:#ffffff; background:#194b2e; border:1px solid #52c458; padding:2px 6px; border-radius:3px; text-align:center; flex-shrink: 0; font-weight:800;">🎂 ${edadStr}</span>
+            <div class="player-grid-row ${modClass}">
+                <div class="player-col-num">
+                    <span style="width:100%; font-size:10px; color:#ffffff; font-weight:800; text-align:center; background:#2e8b47; clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%); padding:3px 6px 3px 2px;">#${p.id}</span>
                 </div>
-                
+                <div class="player-col-name">
+                    <strong style="font-size:12px; color:#ffffff;">${p.nombre}</strong>${castigoBadge}
+                </div>
+                <div class="player-col-club">
+                    <span style="width:100%; font-size:10px; color:#ffffff; background:#4f1018; border:1px solid #7a1c26; padding:2px 6px; border-radius:10px; font-weight: 700; display:flex; align-items:center; gap:4px; box-sizing:border-box;">${getLogoHtml(t, 'team-logo-mini')} <span>${t}</span></span>
+                </div>
+                <div class="player-col-curp">
+                    <span style="width:100%; font-size:10px; font-family: monospace; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:2px 4px; border-radius:3px; text-align:center; font-weight:700; box-sizing:border-box;">${p.curp || 'S/CURP'}</span>
+                </div>
+                <div class="player-col-age">
+                    <span style="width:100%; font-size:9px; color:#ffffff; background:#194b2e; border:1px solid #52c458; padding:2px 4px; border-radius:3px; text-align:center; font-weight:800; box-sizing:border-box;">🎂 ${edadStr}</span>
+                </div>
                 ${quickCheckHtml}
-
-                <div class="player-stats-totals" style="flex-shrink: 0;">
+                <div class="player-col-stats">
                     <span style="color:#ffffff;">👟 <span id="total_partidos_${p.id}">${p.partidos||0}</span></span>
                     <span style="color:#ffe082;">⚽ <span id="total_goles_${p.id}">${p.goles||0}</span></span>
                 </div>
-                <div class="player-controls" style="flex-shrink: 0;">
-                    <button onclick="toggleVisibility('stats-${p.id}')" class="hide-in-viewer" style="font-size:9px; padding:4px 7px;">⚙️ Stats</button>
-                    <button onclick="openDisciplinaModal('${t}', '${p.id}')" class="btn-disciplina hide-in-viewer" style="font-size:9px; padding:4px 7px;">⚖️</button>
-                    <button onclick="deletePlayer('${t}', '${p.id}')" class="delete-btn hide-in-viewer" style="font-size:9px; padding:4px 7px;">✖</button>
-                </div>
+                ${actionsHtml}
             </div>
             ${jH}
         </div>`; 
+    }
+
+    function toggleStatsMenu(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'flex' : 'none';
     }
     
     function addDelegado() { const tN = document.getElementById('selectTeamDelegado').value; const dN = document.getElementById('delegadoName').value.trim(); if (!tN || !dN) return; delegados.push({ id: Date.now(), nombre: dN, equipo: tN, asistencias: {} }); document.getElementById('delegadoName').value = ''; interceptCloudUpdates(); renderActiveTab(); }
     function deleteDelegado(id) { delegados = delegados.filter(d => d.id !== id); interceptCloudUpdates(); renderActiveTab(); }
     function addJunta() { const f = document.getElementById('fechaJunta').value; if (!f) return; juntasDelegados.push({ id: Date.now(), fecha: f }); interceptCloudUpdates(); renderActiveTab(); }
     function deleteJunta(jId) { juntasDelegados = juntasDelegados.filter(j => j.id !== jId); interceptCloudUpdates(); renderActiveTab(); }
-    function toggleAsistencia(dId, jId, chk) { const d = delegados.find(x => x.id === dId); if (d) { d.asistencias[jId] = chk.checked; interceptCloudUpdates(); } }
+    function toggleAsistencia(dId, jId, chk) {
+        const d = delegados.find(x => x.id === dId);
+        if (d) {
+            d.asistencias[jId] = chk.checked;
+            let faltas = 0;
+            juntasDelegados.forEach(j => { if (!d.asistencias[j.id]) faltas++; });
+            const badge = document.getElementById(`faltas_del_${d.id}`);
+            if (badge) badge.innerText = faltas;
+            interceptCloudUpdates();
+        }
+    }
     
     function renderTablaDelegados() { 
         const c = document.getElementById('tablaDelegadosContainer'); 
         juntasDelegados.sort((a, b) => a.fecha.localeCompare(b.fecha));
-        let h = '<div style="display:flex; gap:6px; margin-bottom:10px; overflow-x:auto;">'; 
-        juntasDelegados.forEach(j => { h += `<div style="background:#3d0c12; color:#ffffff; border:1px solid #52c458; padding:4px 12px 4px 8px; clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%); font-size:10px; font-weight:800; display:inline-flex; align-items:center; gap:6px; flex-shrink:0;">📅 ${j.fecha} <button onclick="deleteJunta(${j.id})" class="delete-btn hide-in-viewer" style="padding:1px 4px; font-size:8px;">✖</button></div>`; }); 
-        h += '</div>'; 
-        delegados.forEach(d => { 
-            let aH = ''; let faltas = 0; 
-            juntasDelegados.forEach(j => { 
-                let a = d.asistencias[j.id]; 
-                if(!a) faltas++; 
-                aH += `<div style="border:1px solid #7a1c26; background:#2e090d; color:#ffffff; padding:4px 6px; font-size:9px; font-weight:700; border-radius:4px; text-align:center; flex-shrink:0;">${j.fecha}<br><input type="checkbox" ${a?'checked':''} onchange="toggleAsistencia(${d.id}, ${j.id}, this)" style="accent-color:#52c458;"></div>`; 
-            }); 
-            h += `<div class="delegado-row-scroll" style="border:1px solid #7a1c26; border-left:4px solid #52c458; padding:8px 10px; background:linear-gradient(90deg, #194b2e 0%, #3d0c12 100%); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; border-radius:5px;"><div style="flex-shrink:0;"><strong style="color:#ffffff;">${getLogoHtml(d.equipo, 'team-logo-mini')} ${d.equipo}</strong><br><span style="color:#ffe082; font-weight:700;">${d.nombre}</span> <button onclick="deleteDelegado(${d.id})" class="delete-btn hide-in-viewer" style="padding:1px 5px; font-size:8px; margin-left:4px;">Baja</button></div><div style="display:flex; gap:4px; flex-wrap:nowrap;">${aH}</div><div style="color:#ffffff; font-weight:800; background:#4f1018; border:1px solid #c62828; padding:4px 8px; border-radius:4px; white-space:nowrap; flex-shrink:0;">Faltas: ${faltas}</div></div>`; 
-        }); 
-        c.innerHTML = h || '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700;">Sin delegados o juntas registradas.</p>'; 
+        if (delegados.length === 0 && juntasDelegados.length === 0) {
+            c.innerHTML = '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700; margin:0;">Sin delegados o juntas registradas.</p>';
+            return;
+        }
+
+        let theadCols = `<th class="del-col-info" style="color:#ffffff;">Club / Delegado</th>`;
+        juntasDelegados.forEach(j => {
+            theadCols += `<th class="del-col-fecha">
+                <div class="del-fecha-head">
+                    <span>📅 ${j.fecha}</span>
+                    <button onclick="deleteJunta(${j.id})" class="delete-btn hide-in-viewer" style="padding:1px 5px; font-size:9px; line-height:1.2;">✖</button>
+                </div>
+            </th>`;
+        });
+        theadCols += `<th class="del-col-faltas" style="background-color:#4f1018; color:#ffe082;">Faltas</th>`;
+
+        let tbodyRows = '';
+        if (delegados.length === 0) {
+            tbodyRows = `<tr><td colspan="${juntasDelegados.length + 2}" style="text-align:center; color:#ffe082; font-weight:700; padding:12px;">Aún no hay delegados registrados.</td></tr>`;
+        } else {
+            delegados.forEach(d => {
+                let faltas = 0;
+                let checksHtml = '';
+                juntasDelegados.forEach(j => {
+                    const a = !!d.asistencias[j.id];
+                    if (!a) faltas++;
+                    checksHtml += `<td class="del-col-fecha">
+                        <input type="checkbox" ${a ? 'checked' : ''} onchange="toggleAsistencia(${d.id}, ${j.id}, this)" style="width:16px; height:16px; accent-color:#52c458; cursor:pointer; vertical-align:middle;">
+                    </td>`;
+                });
+                tbodyRows += `<tr>
+                    <td class="del-col-info">
+                        <div class="del-info-cell">
+                            <div class="cell-flex" style="color:#ffffff; font-weight:800;">${getLogoHtml(d.equipo, 'team-logo-mini')} <span>${d.equipo}</span></div>
+                            <div class="cell-flex" style="margin-top:3px;">
+                                <span style="color:#ffe082; font-weight:700; font-size:11px;">${d.nombre}</span>
+                                <button onclick="deleteDelegado(${d.id})" class="delete-btn hide-in-viewer" style="padding:1px 5px; font-size:8px;">Baja</button>
+                            </div>
+                        </div>
+                    </td>
+                    ${checksHtml}
+                    <td class="del-col-faltas"><span id="faltas_del_${d.id}" class="del-faltas-pill">${faltas}</span></td>
+                </tr>`;
+            });
+        }
+
+        c.innerHTML = `<table class="standings-table delegados-table">
+            <thead><tr>${theadCols}</tr></thead>
+            <tbody>${tbodyRows}</tbody>
+        </table>`;
     }
     
     function registrarActa() { const t = document.getElementById('actaTipo').value; const f = document.getElementById('actaFecha').value; const tx = document.getElementById('actaTexto').value.trim(); if (!f || !tx) return; actas[t].push({ numero: actas[t].length + 1, fecha: f, texto: tx }); interceptCloudUpdates(); document.getElementById('actaTexto').value = ''; renderActas(); }
@@ -1256,7 +1425,27 @@ const firebaseConfig = {
     
     function renderHistorialSanciones() { const p = playersByTeam[currentDiscTeam].find(x => x.id === currentDiscPlayerId); const c = document.getElementById('discHistorialContainer'); let h = ''; p.historialCastigos.forEach((tx, i) => h += `<div style="border-bottom:1px solid #7a1c26; padding:4px 0; display:flex; justify-content:space-between; align-items:center; color:#ffffff;"><span>▸ ${tx}</span> <button onclick="eliminarSancion(${i})" class="delete-btn hide-in-viewer" style="padding:1px 5px; font-size:9px;">✖</button></div>`); c.innerHTML = h; }
     function eliminarSancion(i) { const p = playersByTeam[currentDiscTeam].find(x => x.id === currentDiscPlayerId); p.historialCastigos.splice(i, 1); interceptCloudUpdates(); renderHistorialSanciones(); }
-    function renderAmonestacionesTab() { const cA = document.getElementById('tablaAmonestadosContainer'); const cS = document.getElementById('tablaSuspendidosContainer'); let hA = `<table class="standings-table"><tr><th class="team-name" style="color:#ffffff;">Club</th><th style="text-align:left; color:#ffffff;">Jugador</th><th style="color:#ffffff;">Tarjetón</th></tr>`; let hS = hA; let hayA = false, hayS = false; for (const t in playersByTeam) { playersByTeam[t].forEach(p => { if (p.amonestaciones && p.amonestaciones.length > 0) { hayA = true; hA += `<tr><td class="team-name">${getLogoHtml(t, 'team-logo-mini')} ${t}</td><td style="text-align:left;">${p.nombre}</td><td><strong style="color:#ffe082;">#${p.id}</strong></td></tr>`; } if (p.suspensiones && p.suspensiones.length > 0) { hayS = true; hS += `<tr><td class="team-name">${getLogoHtml(t, 'team-logo-mini')} ${t}</td><td style="text-align:left;">${p.nombre}</td><td><strong style="color:#ffcdd2;">#${p.id}</strong></td></tr>`; } }); } cA.innerHTML = hayA ? hA + '</table>' : '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700;">Sin jugadores amonestados.</p>'; cS.innerHTML = hayS ? hS + '</table>' : '<p style="font-size:11px; color:#ffcdd2; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700;">Sin jugadores suspendidos.</p>'; }
+    
+    function renderAmonestacionesTab() { 
+        const cA = document.getElementById('tablaAmonestadosContainer'); 
+        const cS = document.getElementById('tablaSuspendidosContainer'); 
+        const headerHtml = `<table class="standings-table tabla-disciplina-grid"><thead><tr><th class="col-club team-name" style="color:#ffffff;">Club</th><th class="col-player team-name" style="color:#ffffff;">Jugador</th><th class="col-tarj" style="color:#ffffff;">Tarjetón</th></tr></thead><tbody>`;
+        let hA = headerHtml; let hS = headerHtml; let hayA = false, hayS = false; 
+        for (const t in playersByTeam) { 
+            playersByTeam[t].forEach(p => { 
+                if (p.amonestaciones && p.amonestaciones.length > 0) { 
+                    hayA = true; 
+                    hA += `<tr><td class="col-club team-name"><div class="cell-flex">${getLogoHtml(t, 'team-logo-mini')} <span>${t}</span></div></td><td class="col-player team-name">${p.nombre}</td><td class="col-tarj"><strong style="color:#ffe082;">#${p.id}</strong></td></tr>`; 
+                } 
+                if (p.suspensiones && p.suspensiones.length > 0) { 
+                    hayS = true; 
+                    hS += `<tr><td class="col-club team-name"><div class="cell-flex">${getLogoHtml(t, 'team-logo-mini')} <span>${t}</span></div></td><td class="col-player team-name">${p.nombre}</td><td class="col-tarj"><strong style="color:#ffcdd2;">#${p.id}</strong></td></tr>`; 
+                } 
+            }); 
+        } 
+        cA.innerHTML = hayA ? hA + '</tbody></table>' : '<p style="font-size:11px; color:#ffe082; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700; margin:0;">Sin jugadores amonestados.</p>'; 
+        cS.innerHTML = hayS ? hS + '</tbody></table>' : '<p style="font-size:11px; color:#ffcdd2; background:#2e090d; border:1px solid #7a1c26; padding:8px; border-radius:5px; font-weight:700; margin:0;">Sin jugadores suspendidos.</p>'; 
+    }
 
 </script>
 </body>

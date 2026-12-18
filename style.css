@@ -1398,77 +1398,562 @@ body.viewer-mode button:not(.tab-button):not(.logout-btn):not(.view-only-btn):no
     clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%);
 }
 /* ==========================================================================
-   ADAPTACIÓN MÓVIL CON SCROLL HORIZONTAL (SIN RECORTES DE TEXTO)
+   SISTEMA UNIFICADO DE ALINEACIÓN, SCROLL HORIZONTAL Y VISTA MÓVIL
    ========================================================================== */
 
-/* Estilo de barra de scroll horizontal en tonos del torneo */
+/* Indicador visual discreto para celular (oculto en PC) */
+.scroll-hint-mobile {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #ffe082;
+    background: #220609;
+    border: 1px dashed #52c458;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+}
+
+/* Contenedor universal de scroll horizontal (funciona en Chrome, Safari y Firefox móvil) */
+.mobile-scroll-x {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    box-sizing: border-box;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #52c458 #220609;
+}
+
+/* Barras de scroll estilizadas (verde estadio + fondo oscuro) */
 .mobile-scroll-x::-webkit-scrollbar,
 .tab-menu::-webkit-scrollbar,
-.player-compact-row::-webkit-scrollbar,
-#standingsContainer::-webkit-scrollbar,
-#topScorersContainer::-webkit-scrollbar,
-#tablaDelegadosContainer::-webkit-scrollbar,
-#tablaAmonestadosContainer::-webkit-scrollbar,
-#tablaSuspendidosContainer::-webkit-scrollbar {
-    height: 6px;
+.jornada-content::-webkit-scrollbar,
+.user-header::-webkit-scrollbar,
+.save-manager-controls::-webkit-scrollbar {
+    height: 7px;
 }
 
 .mobile-scroll-x::-webkit-scrollbar-track,
 .tab-menu::-webkit-scrollbar-track,
-.player-compact-row::-webkit-scrollbar-track,
-#standingsContainer::-webkit-scrollbar-track,
-#topScorersContainer::-webkit-scrollbar-track,
-#tablaDelegadosContainer::-webkit-scrollbar-track,
-#tablaAmonestadosContainer::-webkit-scrollbar-track,
-#tablaSuspendidosContainer::-webkit-scrollbar-track {
+.jornada-content::-webkit-scrollbar-track,
+.user-header::-webkit-scrollbar-track,
+.save-manager-controls::-webkit-scrollbar-track {
     background: #220609;
     border-radius: 4px;
 }
 
 .mobile-scroll-x::-webkit-scrollbar-thumb,
 .tab-menu::-webkit-scrollbar-thumb,
-.player-compact-row::-webkit-scrollbar-thumb,
-#standingsContainer::-webkit-scrollbar-thumb,
-#topScorersContainer::-webkit-scrollbar-thumb,
-#tablaDelegadosContainer::-webkit-scrollbar-thumb,
-#tablaAmonestadosContainer::-webkit-scrollbar-thumb,
-#tablaSuspendidosContainer::-webkit-scrollbar-thumb {
+.jornada-content::-webkit-scrollbar-thumb,
+.user-header::-webkit-scrollbar-thumb,
+.save-manager-controls::-webkit-scrollbar-thumb {
     background: #52c458;
     border-radius: 4px;
 }
 
-.mobile-scroll-x {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 4px;
+/* Auxiliar para alinear escudo + texto dentro de celdas de tabla sin romper bordes */
+.cell-flex {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
 }
 
+/* --- TABLAS ALINEADAS (Estadísticas, Goleo, Disciplina, Delegados y Admin) --- */
+.standings-table,
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    box-sizing: border-box;
+}
+
+.standings-table th,
+.standings-table td,
+.admin-table th,
+.admin-table td {
+    vertical-align: middle !important;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.standings-table th,
+.standings-table td {
+    padding: 8px 7px;
+    text-align: center;
+}
+
+.standings-table th.team-name,
+.standings-table td.team-name {
+    text-align: left !important;
+}
+
+.standings-table tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Anchos consistentes de columnas para Tabla General */
+.tabla-general-grid {
+    min-width: 560px;
+}
+.tabla-general-grid .col-rank { width: 38px; }
+.tabla-general-grid .col-club { width: 175px; text-align: left; }
+.tabla-general-grid .col-num  { width: 40px; }
+.tabla-general-grid .col-pts  { width: 52px; }
+
+/* Anchos consistentes para Tabla de Goleo */
+.tabla-goleo-grid {
+    min-width: 470px;
+}
+.tabla-goleo-grid .col-rank   { width: 38px; }
+.tabla-goleo-grid .col-player { width: 190px; text-align: left; }
+.tabla-goleo-grid .col-club   { width: 170px; text-align: left; }
+.tabla-goleo-grid .col-goles  { width: 64px; }
+
+/* Anchos consistentes para Disciplina (Amonestados / Suspendidos) */
+.tabla-disciplina-grid {
+    min-width: 430px;
+}
+.tabla-disciplina-grid .col-club   { width: 165px; text-align: left; }
+.tabla-disciplina-grid .col-player { width: 185px; text-align: left; }
+.tabla-disciplina-grid .col-tarj   { width: 80px; }
+
+/* --- TABLA REAL DE DELEGADOS (Fechas y checkboxes siempre centrados) --- */
+.delegados-table {
+    min-width: 100%;
+    width: max-content;
+}
+
+.delegados-table .del-col-info {
+    min-width: 210px;
+    text-align: left !important;
+    padding: 8px 10px;
+}
+
+.delegados-table .del-col-fecha {
+    min-width: 105px;
+    text-align: center !important;
+    padding: 6px 8px;
+}
+
+.delegados-table .del-col-faltas {
+    width: 78px;
+    text-align: center !important;
+    padding: 6px 8px;
+}
+
+.del-fecha-head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.del-info-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.del-faltas-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 3px 8px;
+    background: #4f1018;
+    border: 1px solid #c62828;
+    border-radius: 4px;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 11px;
+}
+
+/* --- TABLA ADMIN --- */
+.admin-table {
+    min-width: 560px;
+}
+.admin-table th:nth-child(1),
+.admin-table td:nth-child(1) { width: 42%; text-align: left; }
+.admin-table th:nth-child(2),
+.admin-table td:nth-child(2) { width: 22%; text-align: center; }
+.admin-table th:nth-child(3),
+.admin-table td:nth-child(3) { width: 36%; text-align: center; }
+
+/* --- LISTAS DE EQUIPOS Y CANCHAS (botones siempre alineados a la derecha) --- */
+.entity-list-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 100%;
+    width: max-content;
+}
+
+.entity-item-card {
+    display: grid !important;
+    grid-template-columns: minmax(170px, 1fr) auto !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    white-space: nowrap;
+}
+
+.entity-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* --- PARTIDOS Y DESCANSOS (columnas fijas alineadas verticalmente) --- */
+.jornada-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto !important;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    box-sizing: border-box;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: #52c458 #220609;
+}
+
+.jornada-scroll-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 100%;
+    width: max-content;
+}
+
+.match-row {
+    display: grid !important;
+    grid-template-columns: 165px 46px 28px 46px 165px 135px 96px 78px 36px !important;
+    align-items: center !important;
+    gap: 6px !important;
+    width: 865px !important;
+    min-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 8px 10px !important;
+    margin: 0 !important;
+}
+
+body.viewer-mode .match-row {
+    grid-template-columns: 165px 46px 28px 46px 165px 135px 96px 78px !important;
+    width: 823px !important;
+}
+
+.match-team {
+    display: flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    min-width: 0 !important;
+    white-space: normal !important;
+    line-height: 1.15 !important;
+    font-size: 12px !important;
+    overflow-wrap: break-word;
+}
+
+.match-team.left {
+    justify-content: flex-end !important;
+    text-align: right !important;
+}
+
+.match-team.right {
+    justify-content: flex-start !important;
+    text-align: left !important;
+}
+
+.match-row .vs {
+    text-align: center !important;
+    font-size: 11px !important;
+}
+
+.match-row input[type="number"] {
+    width: 46px !important;
+    height: 30px !important;
+    text-align: center !important;
+    padding: 2px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.match-row .campo-select,
+.match-row .time-select,
+.match-row .match-grid-btn {
+    width: 100% !important;
+    height: 30px !important;
+    margin: 0 !important;
+    padding: 0 6px !important;
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+}
+
+.rest-team {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    width: 865px !important;
+    min-width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 7px 12px !important;
+    white-space: nowrap;
+}
+
+body.viewer-mode .rest-team {
+    width: 823px !important;
+}
+
+/* --- ROSTER Y BUSCADOR: UN SOLO SCROLL Y ENCABEZADO EN GRID --- */
+.players-table-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 100%;
+    width: max-content;
+}
+
+.player-grid-row {
+    display: grid !important;
+    grid-template-columns: 54px 180px 130px 170px 92px 86px 136px !important;
+    align-items: center !important;
+    gap: 8px !important;
+    width: 918px !important;
+    min-width: 100% !important;
+    padding: 7px 10px !important;
+    box-sizing: border-box !important;
+}
+
+.player-grid-row.has-quick-check {
+    grid-template-columns: 54px 180px 130px 170px 92px 96px 86px 136px !important;
+    width: 1022px !important;
+}
+
+.player-grid-row.is-viewer-row {
+    grid-template-columns: 54px 180px 130px 170px 92px 86px !important;
+    width: 774px !important;
+}
+
+.player-grid-header {
+    background: #220609;
+    border: 1px solid #52c458;
+    border-radius: 5px;
+    color: #ffe082;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.player-compact-row {
+    overflow: visible !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+}
+
+.player-col-num,
+.player-col-curp,
+.player-col-age,
+.player-col-quick,
+.player-col-stats,
+.player-col-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.player-col-name,
+.player-col-club {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+.player-col-stats {
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.player-col-actions {
+    gap: 4px;
+}
+
+.player-stats-menu {
+    display: none;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+    border-top: 1px dashed #7a1c26;
+    background: #220609;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* --- TARJETAS DE SOLICITUDES PENDIENTES EN ADMIN --- */
+.pending-requests-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 100%;
+    width: max-content;
+}
+
+.pending-request-card {
+    background: linear-gradient(90deg, var(--crimson-dark, #3d0c12) 0%, var(--pitch-surface, #133b24) 100%);
+    border: 1px solid var(--crimson-border, #7a1c26);
+    border-left: 4px solid var(--text-gold, #ffe082);
+    border-radius: var(--radius-sm, 6px);
+    padding: 10px 14px;
+    margin-bottom: 0;
+    display: grid !important;
+    grid-template-columns: minmax(220px, 1fr) 175px 158px 98px !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100%;
+    box-sizing: border-box;
+    box-shadow: var(--shadow-sm, none);
+}
+
+.pending-request-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.pending-request-email {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--white-pure, #ffffff);
+    white-space: nowrap;
+}
+
+.pending-request-meta {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-gold, #ffe082);
+    white-space: nowrap;
+}
+
+.pending-role-select,
+.pending-btn-accept,
+.pending-btn-reject {
+    width: 100% !important;
+    height: 30px !important;
+    margin: 0 !important;
+    padding: 0 8px !important;
+    box-sizing: border-box !important;
+    white-space: nowrap;
+}
+
+.pending-badge-counter {
+    background-color: var(--crimson-accent, #c62828);
+    color: var(--white-pure, #ffffff);
+    padding: 2px 9px 2px 7px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-left: 6px;
+    clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 0 100%);
+}
+
+/* ==========================================================================
+   AJUSTES EXCLUSIVOS PARA CELULAR (<= 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
+    html,
     body {
+        max-width: 100%;
+        overflow-x: hidden;
         padding: 6px;
+        box-sizing: border-box;
+    }
+
+    .container,
+    .workspace-body,
+    .tab-content,
+    .dashboard-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
     }
 
     .container {
-        width: 100%;
-        max-width: 100%;
         padding: 8px;
-        overflow-x: hidden;
     }
 
-    /* 1. Barra superior de usuario y cabecera del torneo */
+    /* CLAVE QUE ARREGLA EL SCROLL EN ESTADÍSTICAS Y TODAS LAS GRILLAS */
+    .grid-2-col,
+    .grid-3-col,
+    .grid-stats-layout {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .grid-2-col > *,
+    .grid-3-col > *,
+    .grid-stats-layout > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .dashboard-card {
+        padding: 12px !important;
+        overflow: visible !important;
+    }
+
+    /* Mostrar aviso de deslizar hacia los lados en celular */
+    .scroll-hint-mobile {
+        display: flex !important;
+    }
+
+    /* Barra superior y cabecera del torneo */
     .user-header {
-        flex-wrap: nowrap;
-        overflow-x: auto;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
         gap: 10px;
         white-space: nowrap;
+        padding-bottom: 6px;
     }
 
-    .user-info {
-        flex-shrink: 0;
-    }
-
+    .user-info,
     .logout-btn {
         flex-shrink: 0;
     }
@@ -1486,13 +1971,16 @@ body.viewer-mode button:not(.tab-button):not(.logout-btn):not(.view-only-btn):no
 
     .tournament-hero-actions {
         width: 100%;
+        display: flex;
+        align-items: center;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
         white-space: nowrap;
+        gap: 8px;
         padding-bottom: 4px;
     }
 
-    /* 2. Panel de guardado y exploración de torneos */
+    /* Panel de guardado y exploración */
     .save-manager-panel {
         flex-direction: column;
         align-items: stretch;
@@ -1504,9 +1992,12 @@ body.viewer-mode button:not(.tab-button):not(.logout-btn):not(.view-only-btn):no
     }
 
     .save-manager-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        flex-wrap: nowrap;
+        gap: 6px;
         padding-bottom: 4px;
     }
 
@@ -1523,141 +2014,106 @@ body.viewer-mode button:not(.tab-button):not(.logout-btn):not(.view-only-btn):no
         white-space: nowrap;
     }
 
-    /* 3. Menú de 8 pestañas deslizable horizontalmente */
+    /* Menú de pestañas deslizable */
     .tab-menu {
-        display: flex;
+        display: flex !important;
         flex-wrap: nowrap !important;
-        overflow-x: auto;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
         gap: 6px;
         padding-bottom: 6px;
-        justify-content: flex-start;
+        width: 100%;
+        box-sizing: border-box;
     }
 
     .tab-button {
-        flex: 0 0 auto;
-        white-space: nowrap;
-        padding: 8px 14px;
-        font-size: 12px;
-    }
-
-    /* 4. Grillas generales pasan a 1 columna para dar máximo ancho a cada tarjeta */
-    .grid-2-col,
-    .grid-3-col,
-    .grid-stats-layout {
-        grid-template-columns: 1fr !important;
-        gap: 12px;
-    }
-
-    /* 5. Listas de Equipos y Canchas (Pestaña 1) */
-    .entity-item-card {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        flex-wrap: nowrap !important;
-        gap: 12px;
-        white-space: nowrap;
-    }
-
-    .entity-item-card > div {
-        flex-shrink: 0;
-    }
-
-    /* 6. Calendario y Filas de Partidos (Pestaña 2) */
-    .jornada-content {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 6px;
-    }
-
-    .match-row {
-        min-width: 680px;
-        white-space: nowrap;
-    }
-
-    .match-team {
-        overflow: visible !important;
-        text-overflow: clip !important;
+        flex: 0 0 auto !important;
         white-space: nowrap !important;
-        max-width: none !important;
+        padding: 8px 14px !important;
+        font-size: 12px !important;
     }
 
-    .rest-team {
-        min-width: 520px;
-        white-space: nowrap;
+    /* UNIFORMES: ESTRICTAMENTE 1 UNIFORME POR FILA EN CELULAR */
+    .uniform-grid,
+    #uniformsGrid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
     }
 
-    /* 7. Plantilla y Buscador de Jugadores (Pestaña 3) */
-    .player-compact-row {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 4px;
+    .uniform-card {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 14px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 10px !important;
     }
 
-    .player-row-header {
-        min-width: 720px;
-        flex-wrap: nowrap !important;
-        white-space: nowrap;
+    .uniform-title {
+        width: 100% !important;
+        text-align: center !important;
+        font-size: 14px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
     }
 
-    .player-identity strong,
-    .player-identity span {
-        overflow: visible !important;
-        text-overflow: clip !important;
-        white-space: nowrap !important;
-        max-width: none !important;
+    .uniform-img-box {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: 260px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    .uniform-img-box img {
+        max-width: 100% !important;
+        max-height: 100% !important;
         width: auto !important;
+        height: auto !important;
+        object-fit: contain !important;
     }
 
-    /* 8. Tablas de Estadísticas, Disciplina y Admin (Pestañas 4, 6 y 8) */
+    .uniform-controls {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        gap: 8px !important;
+        flex-wrap: wrap !important;
+    }
+
+    .uniform-btn {
+        flex: 1 1 120px !important;
+        min-height: 36px !important;
+    }
+
+    /* Forzar scroll táctil suave en Estadísticas, Disciplina, Delegados y Admin */
     #standingsContainer,
     #topScorersContainer,
     #tablaDelegadosContainer,
     #tablaAmonestadosContainer,
-    #tablaSuspendidosContainer {
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 6px;
-    }
-
-    .standings-table {
-        min-width: 540px;
-        white-space: nowrap;
-    }
-
-    .standings-table th,
-    .standings-table td {
-        white-space: nowrap;
-        padding: 6px 8px;
-    }
-
-    .admin-table {
-        min-width: 520px;
-        white-space: nowrap;
-    }
-
-    .admin-table th,
-    .admin-table td {
-        white-space: nowrap;
-    }
-
-    /* 9. Fila de asistencia de Delegados (Pestaña 5) */
-    .delegado-row-scroll {
-        min-width: 560px;
-        white-space: nowrap;
-    }
-
-    /* 10. Tarjetas de Solicitudes Pendientes (Pestaña 8) */
-    .pending-request-card {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        flex-wrap: nowrap !important;
-        white-space: nowrap;
-    }
-
-    .pending-request-info,
-    .pending-request-actions {
-        flex-shrink: 0;
-        flex-wrap: nowrap !important;
+    #tablaSuspendidosContainer,
+    #playersList,
+    #searchResults,
+    #pendingRequestsContainer {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        -webkit-overflow-scrolling: touch !important;
+        touch-action: pan-x pan-y !important;
+        overscroll-behavior-x: contain !important;
+        box-sizing: border-box !important;
     }
 }
